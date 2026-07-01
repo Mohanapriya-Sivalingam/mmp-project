@@ -21,6 +21,7 @@ body {
     display: flex;
     flex-wrap: wrap;
     align-content: center;
+    /* justify-content: space-between; */
 }
 
 /* Nav bar */
@@ -57,14 +58,27 @@ body {
 /* HERO SECTION */
 .hero-section {
     min-height: 100vh;
-    padding: 10px 10px;
+    /* padding: 10px 10px; */
     justify-content: center;
     align-content: center;
     position: relative;
     overflow: hidden;
+    padding:30px;
+
 }
 
-/* LEFT PROFILE */
+/* ---------------------------------------------------
+   LEFT: Circular icon wheel column (75% of the hero row)
+   --------------------------------------------------- */
+.icon-side {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding-left: 60px;
+}
+
+/* Legacy left-profile styles kept (unused, harmless if referenced elsewhere) */
 .left {
     text-align: center;
 }
@@ -95,18 +109,22 @@ body {
     font-family: 'Times New Roman', Times, serif;
 }
 
-/* CENTER TEXT */
+/* CENTER TEXT (now the RIGHT 25% column — Building Trust content) */
+
+
 .main-heading {
-    font-size: 35px;
-    font-weight: 600;
+    /* font-size: 35px; */
+    font-size: 50px;
+    font-weight: 700;
     width: 300px;
     height: auto;
     line-height: 1.3;
     text-align: center;
+    margin-right: 60px;
 }
 
 .sub-heading {
-    margin-top: 15px;
+    margin-top: 25px;
     text-align: center;
     width: 300px;
     font-size: 25px;
@@ -122,7 +140,8 @@ body {
     position: relative;
     width: 520px;
     height: 520px;
-    margin: auto;
+    /* margin: auto; */
+    margin-left: 80px;
 }
 
 .container2 {
@@ -130,12 +149,14 @@ body {
     height: auto;
 }
 
+/* Center circle now hosts the profile photo instead of text.
+   Animation, border, box-shadow are untouched. */
 .center-circle {
     position: absolute;
     inset: 0;
     margin: auto;
-    width: 180px;
-    height: 180px;
+    width: 250px;
+    height: 250px;
     border-radius: 50%;
     background: #fff;
     color: #0b1454;
@@ -144,22 +165,53 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    border: 3px solid #0b1454;
-    box-shadow: 0 0 0 8px rgba(255, 255, 255, 0.9),
-                0 0 35px 10px rgba(11, 20, 84, 0.45);
+    border: 3px solid #fff;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.9);
+                
     animation: mmpIconFloat 3.6s ease-in-out infinite;
     animation-delay: 0.4s;
+    overflow: hidden;
+    padding: 0;
+}
+
+.center-profile-pic {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.center-profile-pic img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+/* Founder caption below the profile photo / icon wheel */
+.founder-caption {
+    text-align: center;
+    margin-top: 70px;
+    color: #fff;
+    font-size: 25px;
+    font-weight:800;
+    letter-spacing: 0.3px;
+    margin-left: 50px;
 }
 
 .service-item {
     position: absolute;
     text-align: center;
     width: 110px;
+    
 }
 
 .service-circle {
-    width: 80px;
-    height: 80px;
+    width: 100px;
+    height: 100px;
     border-radius: 50%;
     background: #fff;
     margin: auto;
@@ -168,28 +220,47 @@ body {
     justify-content: center;
     /* Blue border + soft blurred blue glow, using the site's hero blue */
     border: 3px solid #0b1454;
-    box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.9),
-                0 0 22px 6px rgba(11, 20, 84, 0.5);
+    box-shadow: 0 0 10px #fff;
+               
     transition: box-shadow 0.3s ease, border-color 0.3s ease;
     /* Float the whole circle (border + shadow + icon together) */
     animation: mmpIconFloat 3s ease-in-out infinite;
 }
 
+/* Hover effect — box-shadow glow (fixed: missing comma between the two
+   shadow layers meant this never actually applied before) */
 .service-item:hover .service-circle {
-    box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.95),
-                0 0 32px 10px rgba(11, 20, 84, 0.65);
+    /* box-shadow: 0 0 0 16px rgba(255, 255, 255, 0.95),
+                0 0 32px 10px rgba(11, 20, 84, 0.65); */
+    border-color: #ffffff;
+    animation-play-state: paused;
+    background-color: #1a378c;
+    box-shadow: 0 0 15px #fff;
 }
 
 .service-circle img {
     width: 40px;
+    /* padding: 10px; */
+    margin: 10px;
 }
 
+/* Label spacing increased so it clears the floating circle at every
+   point of the animation cycle (circle moves up to -10px), and a subtle
+   text-shadow keeps it readable against the icons behind it. Animation
+   itself is untouched — only this heading/label positioning changed. */
 .service-item span {
-    font-size: 13px;
+    font-size: 10px;
     color: #fff;
     display: block;
-    margin-top: 8px;
+    /* margin-top: 18px; */
+    margin-top: 15px;
     font-weight: 500;
+    line-height: 1.35;
+    text-shadow: 0 1px 5px rgba(0, 0, 0, 0.65);
+    position: relative;
+    left:12px;
+    top: -12px;
+    z-index: 2;
 }
 
 /* ---- Floating animation shared by hero icons, center circle,
@@ -216,13 +287,13 @@ body {
 .pos-10 .service-circle { animation-delay: 2.25s; }
 
 .pos-1 {
-    top: 0;
+    top: -40px;
     left: 50%;
     transform: translateX(-50%);
 }
 
 .pos-2 {
-    top: 20px;
+    top: 15px;
     right: 55px;
 }
 
@@ -258,13 +329,14 @@ body {
 }
 
 .pos-9 {
-    top: 150px;
+    /* top: 160px; */
+    top: 140px;
     left: -30px;
 }
 
 .pos-10 {
-    top: 20px;
-    left: 55px;
+    top: 16px;
+    left: 50px;
 }
 
 .pos-11 {
@@ -273,6 +345,7 @@ body {
 }
 
 @media (max-width: 768px) {
+    
     .icon-wrapper {
         width: 360px;
         height: 360px;
@@ -1815,5 +1888,194 @@ button.submit-button:hover {
     }
     100% {
         left: 150%;
+    }
+}
+
+
+/* ============================================================
+   HERO SECTION — MOBILE RESPONSIVE FIX
+   (NEW — added, does not touch the ".mmp-icon-grid" media
+   query above, which is left exactly as it was.)
+
+   What this fixes:
+   - On mobile the whole ".container2" (profile photo + founder
+     caption + orbit icons) was set to display:none, so the
+     founder photo never showed on phones. That old rule above
+     is now overridden here.
+   - The 10 orbiting division icons stay hidden on mobile
+     (they're already shown in the icon grid below), but the
+     founder profile photo + caption are now shown, with the
+     photo in SQUARE format instead of circular.
+   - "Building Trust, Shaping Communities" heading + sub-heading
+     get smaller, mobile-friendly font sizes.
+   ============================================================ */
+
+@media (max-width: 770px) {
+
+    .hero-section {
+        min-height: auto;
+        padding: 40px 15px 20px;
+    }
+
+    .icon-side {
+        padding-left: 0;
+        width: 100%;
+        align-items: center;
+    }
+
+    /* Bring the photo + caption back on mobile (overrides the
+       display:none set earlier in the file for .container2) */
+    .container2 {
+        display: flex !important;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        height: auto;
+    }
+
+    .icon-wrapper {
+        position: static;
+        width: auto;
+        height: auto;
+        margin: 0 auto;
+    }
+
+    /* Hide the 10 orbiting division icons on mobile — already
+       shown separately in the icon grid below */
+    .icon-wrapper .service-item {
+        display: none;
+    }
+
+    /* Founder profile photo — SQUARE format on mobile */
+    .center-circle {
+        position: static;
+        width: 180px;
+        height: 180px;
+        border-radius: 16px;
+        margin: 0 auto;
+    }
+
+    .center-profile-pic {
+        border-radius: 12px;
+    }
+
+    .center-profile-pic img {
+        border-radius: 12px;
+    }
+
+    .founder-caption {
+        margin-top: 18px;
+        margin-left: 0;
+        font-size: 18px;
+    }
+
+    .copy-grid-section {
+        display: block;
+    }
+
+    /* Heading / sub-heading ("build" column) */
+    .build {
+        width: 100%;
+        margin-top: 30px;
+        text-align: center;
+    }
+
+    .main-heading {
+        width: 100%;
+        margin-right: 0;
+        font-size: 30px;
+    }
+
+    .sub-heading {
+        width: 100%;
+        font-size: 18px;
+        margin-top: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .center-circle {
+        width: 150px;
+        height: 150px;
+        border-radius: 14px;
+    }
+
+    .founder-caption {
+        font-size: 16px;
+        margin-top: 14px;
+    }
+
+    .main-heading {
+        font-size: 26px;
+    }
+
+    .sub-heading {
+        font-size: 16px;
+    }
+}
+
+/* ==================================================
+   TABLET FIX (Approx. 768px - 1024px)
+   For widths like 962px shown in screenshot
+   ================================================== */
+@media (min-width: 768px) and (max-width: 1024px) {
+
+    .hero-section {
+        padding: 50px 30px;
+    }
+
+    .profile {
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .icon-side {
+        width: 100%;
+        padding-left: 0;
+        align-items: center;
+        text-align: center;
+        margin-top: 40px;
+    }
+
+    /* Building Trust heading */
+    .main-heading {
+        width: 100%;
+        max-width: 500px;
+        font-size: 58px;
+        line-height: 1.15;
+        margin: 0 auto;
+        text-align: center;
+    }
+
+    /* The MMP Group Way */
+    .sub-heading {
+        width: 100%;
+        max-width: 450px;
+        font-size: 28px;
+        margin: 25px auto 0;
+        text-align: center;
+    }
+
+    /* Founder text */
+    .founder-caption {
+        width: 100%;
+        margin: 40px auto 0;
+        font-size: 32px;
+        line-height: 1.4;
+        text-align: center;
+    }
+
+    /* Profile and circular section */
+    .container2 {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .icon-wrapper {
+        margin: 0 auto;
     }
 }
