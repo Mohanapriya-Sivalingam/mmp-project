@@ -155,8 +155,8 @@ body {
     position: absolute;
     inset: 0;
     margin: auto;
-    width: 250px;
-    height: 250px;
+    width: 260px;
+    height: 260px;
     border-radius: 50%;
     background: #fff;
     color: #0b1454;
@@ -187,7 +187,8 @@ body {
 .center-profile-pic img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    /* object-fit: cover; */
+    object-fit:fill;
     border-radius: 50%;
 }
 
